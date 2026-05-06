@@ -1,0 +1,2 @@
+# PostgreSQL database adapter for Python
+psycopg2-binary
