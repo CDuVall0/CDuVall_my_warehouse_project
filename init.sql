@@ -17,22 +17,22 @@ CREATE TABLE IF NOT EXISTS products (
 
 -- Preload the warehouse with starting inventory
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0001', 'Glamour Lipstick', 15.00, 25);
+VALUES ('0001', 'Glamour Lipstick', 15.00, 25);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0002', 'Eyeliner', 12.99, 30);
+VALUES ('0002', 'Eyeliner', 12.99, 30);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0003', 'Concealer', 17.50, 15);
+VALUES ('0003', 'Concealer', 17.50, 15);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0004', 'Foundation Palette', 45.99, 40);
+VALUES ('0004', 'Foundation Palette', 45.99, 40);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0005', 'Lip Glass', 20.00, 6);
+VALUES ('0005', 'Lip Glass', 20.00, 6);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0006', 'Bold Mascara', 21.65, 20);
+VALUES ('0006', 'Bold Mascara', 21.65, 20);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0007', 'Blooming Blush Palette', 30.00, 10);
+VALUES ('0007', 'Blooming Blush Palette', 30.00, 10);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0008', 'Highlighter', 25.50, 5);
+VALUES ('0008', 'Highlighter', 25.50, 5);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0009', 'Blotting Sheets', 7.99, 12);
+VALUES ('0009', 'Blotting Sheets', 7.99, 12);
 INSERT INTO products (sku, name, price, stock_quantity)
-VALUES ('SKU0010', 'Setting Spray', 19.99, 8);
+VALUES ('0010', 'Setting Spray', 19.99, 8);
