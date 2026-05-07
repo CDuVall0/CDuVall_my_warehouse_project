@@ -108,3 +108,59 @@ def reduce_inventory(sku, quantity):
 
     _execute_update(sku, -quantity)
     return True
+
+# Main Menu
+def main():
+    
+    while True:
+        print("\n===== Warehouse Inventory System =====")
+        print("1. View Current Inventory")
+        print("2. Increase Stock Inventory")
+        print("3. Decrease Stock Inventory")
+        print("4. Exit")   
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            curr_inventory()
+
+         elif choice == "2":
+            sku = input("Enter product SKU).upper()
+            
+            try:
+                quantity = int(input("Enter quantity to add to stock: "))
+            except:
+                print("Error: Quantity must be a number.")
+                continue
+
+            if quantity <= 0: 
+                print("Error: Quantity must be a positive number.")
+                continue
+
+            increase_inventory(sku, quantity)
+
+        elif choice == "3":
+            sku = input("Enter product SKU: ").upper()
+            
+            try:
+                quantity = int(input("Enter quantity to reduce stock: "))
+            except:
+                print("Error: Quantity must be a number.")
+                continue
+
+            if quantity <= 0: 
+                print("Error: Quantity must be a positive number.")
+                continue
+
+            reduce_inventory(sku, quantity) 
+
+        elif choice == "4": 
+            print("Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")    
+
+if __name__ == "__main__":
+    main()  
+            
