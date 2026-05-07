@@ -38,7 +38,25 @@ def curr_inventory():
         if conn:
             conn.close()
 
+# Check Sku
+def check_stock(sku):
 
+    conn = None
 
+    try:
+        conn = get_db_connection
+        cur = conn.cursor()
 
+        cur.execute("SELECT stock_quantity FROM products WHERE sku = %s;", (sku))
+        row = cur.fetchone()
+
+        return int(row[0]) if row else None
+
+    except Exception as e:
+        print(f"Database Error: {e}")
+        return None 
+
+    finally:
+        if conn:
+            conn.close()
 
