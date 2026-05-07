@@ -35,8 +35,7 @@ def curr_inventory():
         print(f"Database Error: {e}")
 
     finally:
-        if conn:
-            conn.close()
+        if conn: conn.close()
 
 # Check Sku
 def check_stock(sku):
@@ -57,6 +56,55 @@ def check_stock(sku):
         return None 
 
     finally:
-        if conn:
-            conn.close()
+        if conn: conn.close()
 
+# Internal function to update stock quantity 
+def _execute_update(sku, amount):
+    
+    conn = None
+    
+    try:
+        conn = get_db_connection()
+        cur = conn.cursor()
+
+        cur.execute(
+            "UPDATE products SET stock_quantity = stock_quantity + %s WHERE sku = %s;",
+            (amount, sku)
+        )
+
+        conn.commit()
+
+    finally:
+        if conn: conn.close()
+
+# Increase stock inventory
+def increase_inventory(sku, quantity):
+
+    print(f"Processing Restock for {sku}...")
+
+    current = check_stock(sku)
+
+    if current is None:
+        print(Error: The sku is invalid.")
+        return False
+
+    _execute_update(sku, quantity)
+    return True
+
+# Decrease stock inventory
+def reduce_inventory(sku, quantity): 
+
+    print(f"Processing Sale/Shipment for {sku}...")
+
+    current = check_stock(sku)
+
+    if current is None:
+        print("Error: The sku is invalid.")
+        return False
+
+    if current < quantity:
+        print(f"Error: Insufficient stock.")
+        return False
+
+    _execute_update(sku, -quantity)
+    return True
