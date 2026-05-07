@@ -13,13 +13,13 @@ def get_db_connection():
                 password="secretpassword"
             )
         except:
-            print("Database is starting... waiting 4 seconds.")
-            time.sleep(4)
+            print("Database is starting... waiting 2 seconds.")
+            time.sleep(2)
 
 #View Current inventory
 def curr_inventory():
 
-    conn - None
+    conn = None
 
     try:
         conn = get_db_connection()
@@ -29,7 +29,12 @@ def curr_inventory():
         rows = cur.fetchall()
 
         print("\n===== Current Inventory =====")
-        print(f"{'SKU':<10} {name:<30} ${price:<9} {stock_quantity:<10}")
+        print(f"{'SKU':<10} {'Name':<30} {'Price':<12} {'Stock':<10}")
+        print("-" * 65)
+
+        for row in rows:
+            sku, name, price, stock_quantity = row
+            print(f"{sku:<10} {name:<30} ${price:<10.2f} {stock_quantity:<10}")  
 
     except Exception as e:
         print(f"Database Error: {e}")
@@ -43,10 +48,10 @@ def check_stock(sku):
     conn = None
 
     try:
-        conn = get_db_connection
+        conn = get_db_connection()
         cur = conn.cursor()
 
-        cur.execute("SELECT stock_quantity FROM products WHERE sku = %s;", (sku))
+        cur.execute("SELECT stock_quantity FROM products WHERE sku = %s;", (sku,))
         row = cur.fetchone()
 
         return int(row[0]) if row else None
@@ -85,12 +90,14 @@ def increase_inventory(sku, quantity):
     current = check_stock(sku)
 
     if current is None:
-        print(Error: The sku is invalid.")
+        print("Error: The sku is invalid.")
         return False
 
     _execute_update(sku, quantity)
+    print("Stock Inventory Updated Successfully.")
     return True
 
+    
 # Decrease stock inventory
 def reduce_inventory(sku, quantity): 
 
@@ -99,7 +106,7 @@ def reduce_inventory(sku, quantity):
     current = check_stock(sku)
 
     if current is None:
-        print("Error: The sku is invalid.")
+        print("Error: The SKU is invalid.")
         return False
 
     if current < quantity:
@@ -107,10 +114,12 @@ def reduce_inventory(sku, quantity):
         return False
 
     _execute_update(sku, -quantity)
+    print("Inventory reduced successfully.")
     return True
 
 # Main Menu
 def main():
+    get_db_connection()
     
     while True:
         print("\n===== Warehouse Inventory System =====")
@@ -124,8 +133,8 @@ def main():
         if choice == "1":
             curr_inventory()
 
-         elif choice == "2":
-            sku = input("Enter product SKU).upper()
+        elif choice == "2":
+            sku = input("Enter product SKU: ").upper()
             
             try:
                 quantity = int(input("Enter quantity to add to stock: "))

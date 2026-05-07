@@ -1,21 +1,21 @@
-# Create the products table for the warehouse inventory system
+-- Create the products table for the warehouse inventory system
 CREATE TABLE IF NOT EXISTS products (
 
-    # SKU is the unique identifier for each product
+    -- SKU is the unique identifier for each product
     sku VARCHAR(100) PRIMARY KEY,
 
-    # Avoids product name being empty
+    --Avoids product name being empty
     name VARCHAR(100) NOT NULL,
 
-    # Price can be stored up in dollar amounts up to 2 decimal places
-    # CHECK prevents negative prices
+    --Price can be stored up in dollar amounts up to 2 decimal places
+    --CHECK prevents negative prices
     price NUMERIC(10, 2) CHECK (price >= 0),
 
-    #Integer default 0 allows stock quntity to start at 0 if not specified
+    --Integer default 0 allows stock quntity to start at 0 if not specified
     stock_quantity INTEGER DEFAULT 0 CHECK (stock_quantity >= 0)
 );
 
-# Preload the warehouse with starting inventory
+-- Preload the warehouse with starting inventory
 INSERT INTO products (sku, name, price, stock_quantity)
 VALUES ('SKU0001', 'Glamour Lipstick', 15.00, 25);
 INSERT INTO products (sku, name, price, stock_quantity)
